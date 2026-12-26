@@ -55,6 +55,8 @@ jobs:
           curl --fail --silent --show-error http://localhost:3000/api/health | jq -e '.ok == true'
           curl --fail --silent --show-error http://localhost:3000/api/session | jq -e '.user == null and .teams == []'
           curl --fail --silent --show-error http://localhost:3000/ | grep -q '<title>Slop Chart</title>'
+      - name: Migrate a populated PostgreSQL 17 stack and verify sessions and scores
+        run: bash tests/postgres-upgrade.sh
       - name: Show container logs on failure
         if: failure()
         run: docker compose logs --no-color
