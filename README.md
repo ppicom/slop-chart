@@ -6,6 +6,8 @@ A private, pixel-art scoreboard for teams that use generative AI. Spot a made-up
 
 ## Run locally
 
+**Already have PostgreSQL 17 data?** Follow the [one-time database upgrade](docs/postgres-upgrade.md) before starting this version. The stack will refuse to create a blank database if it finds an old cluster.
+
 With Docker and a recent Docker Compose plugin, run
 
 ```sh
@@ -14,7 +16,7 @@ docker compose up --build -d --wait
 
 Open [Slop Chart](http://localhost:3000). Try the **Demo team** or select **Sign up** to start a real team. Email and password work immediately. The demo lives in browser storage and never writes to the team database.
 
-Compose binds the app to localhost on port 3000 and PostgreSQL 17 on port 5441. A named volume keeps users, sessions, teams and scores across restarts. On localhost only, the app generates a persistent development auth secret if none is set. Use `docker compose down` to stop both services and keep the data.
+Compose binds the app to localhost on port 3000 and PostgreSQL 19 on port 5441. The `pgdata19` volume keeps users, sessions, teams and scores across restarts. On localhost only, the app generates a persistent development auth secret if none is set. Use `docker compose down` to stop both services and keep the data.
 
 ### Try a complete round
 
@@ -63,6 +65,7 @@ npm run format:check
 - Integration tests exercise private team access, concurrency, missed rounds, restart persistence, cross-instance updates, email verification, password recovery and the OAuth callbacks. External authentication and delivery services use test fixtures.
 - The browser suite builds the app, starts a test server on port 3181 and runs Playwright with accessibility checks. It uses installed Chrome on macOS. Elsewhere, install a browser with `npx playwright install chromium` or set `CHROME_CHANNEL=chrome` if Chrome is already installed.
 - To repeat the suite in Firefox and WebKit as well, run `npx playwright install firefox webkit` and then `CROSS_BROWSER=1 npm run test:e2e`.
+- `bash tests/postgres-upgrade.sh` exercises the upgrade in a disposable Compose project. It checks that existing sessions still work and the team, invitation, flags and standings survive.
 
 ### How it works
 
