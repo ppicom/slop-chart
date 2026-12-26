@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Application tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm test
+      - name: Start Postgres
+        run: docker compose up -d --wait db
+      - run: npm run test:integration
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Type-check, build and run browser tests
+        env:
+          CROSS_BROWSER: "1"
+        run: npm run test:e2e
+
+  docker:
+    name: Docker smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and start the production stack
+        run: docker compose up --build -d --wait --wait-timeout 120
+      - name: Check database health, guest session and frontend
+        run: |
+          curl --fail --silent --show-error http://localhost:3000/api/health | jq -e '.ok == true'
+          curl --fail --silent --show-error http://localhost:3000/api/session | jq -e '.user == null and .teams == []'
+          curl --fail --silent --show-error http://localhost:3000/ | grep -q '<title>Slop Chart</title>'
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
