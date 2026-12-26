@@ -1,0 +1,855 @@
+@media (max-width: 1180px) {
+  :root {
+    --gutter: 32px;
+    --gap: 22px;
+  }
+  .top-inner {
+    gap: 16px;
+  }
+  .tabs {
+    gap: 19px;
+  }
+  .top-actions {
+    gap: 14px;
+  }
+  .team-select span {
+    max-width: 135px;
+  }
+  .team-select {
+    padding-inline: 10px;
+  }
+  .brand {
+    font-size: 39px;
+  }
+  .brand img {
+    width: 42px;
+    height: auto;
+  }
+  .player {
+    gap: 10px;
+  }
+  .ranking tbody th {
+    font-size: 16px;
+  }
+  .stakes-top {
+    padding-inline: 19px 13px;
+  }
+  .stakes-top p {
+    font-size: 15px;
+  }
+  .summary-link {
+    padding-inline: 17px;
+  }
+  .recent .panel-title {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 1050px) {
+  :root {
+    --gutter: 24px;
+  }
+  .top-inner {
+    min-height: 72px;
+  }
+  .tabs {
+    gap: 15px;
+  }
+  .tabs a {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .tabs svg {
+    width: 16px;
+  }
+  .team-select span {
+    max-width: 116px;
+  }
+  .team-select {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .top-actions .signup-link {
+    display: none;
+  }
+  .main {
+    padding-top: 24px;
+  }
+  .hero-title {
+    font-size: 7vw;
+  }
+  .board-grid {
+    grid-template-columns: minmax(0, 1.8fr) minmax(296px, 1fr);
+  }
+  .panel-title {
+    padding-inline: 18px;
+  }
+  .player-col {
+    width: 39%;
+  }
+  .digit {
+    font-size: 26px;
+  }
+  .points {
+    gap: 6px;
+  }
+  .points strong {
+    font-size: 29px;
+    min-width: 27px;
+  }
+  .player .avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .recent h2 {
+    font-size: 27px;
+    gap: 5px;
+  }
+  .stakes-bottom {
+    margin-inline: 17px;
+  }
+  .summary {
+    gap: 9px;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --gap: 20px;
+    --gutter: 20px;
+    --shadow: 3px 4px var(--ink);
+  }
+  .top-inner:has(.tabs) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 0;
+    position: relative;
+    padding-top: 14px;
+  }
+  .top-actions {
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .top-actions .popover {
+    position: static;
+  }
+  .top-actions .popover-list {
+    top: calc(100% - 46px);
+    max-width: 100%;
+  }
+  .top-actions .popover:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .team-select {
+    max-width: 100%;
+  }
+  .tabs {
+    grid-column: 1/-1;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    height: 52px;
+    gap: 6vw;
+  }
+  .tabs a {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .tabs svg {
+    width: 18px;
+  }
+  .tabs a.current::after {
+    height: 4px;
+  }
+  .top-actions {
+    gap: 20px;
+  }
+  .top-actions .signup-link {
+    display: inline-flex;
+  }
+  .team-select span {
+    max-width: 200px;
+  }
+  .hero {
+    height: 190px;
+  }
+  .hero-title {
+    font-size: 7.7vw;
+    margin-block: 7px 17px;
+  }
+  .game-actions {
+    gap: 13px;
+  }
+  .game-actions .btn {
+    min-height: 43px;
+    padding: 8px 17px;
+    font-size: 16px;
+  }
+  .round-date {
+    font-size: 14px;
+  }
+  .king {
+    height: 85%;
+  }
+  .board-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board-right {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+  }
+  .leaderboard .panel-title {
+    min-height: 66px;
+    padding: 13px 20px;
+  }
+  .panel-title h2 {
+    font-size: 31px;
+  }
+  .ranking tbody td,
+  .ranking tbody th {
+    height: 65px;
+  }
+  .player-col {
+    width: 35%;
+  }
+  .points {
+    gap: 12px;
+  }
+  .points strong {
+    min-width: 31px;
+  }
+  .recent .panel-title h2 {
+    font-size: 28px;
+  }
+  .stakes-top {
+    padding: 20px;
+  }
+  .stakes-top p {
+    font-size: 16px;
+  }
+  .board-right > .btn {
+    justify-self: start;
+  }
+  .result-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 730px) {
+  .board-right {
+    display: flex;
+    align-items: stretch;
+  }
+  .board-right > .btn {
+    align-self: center;
+  }
+  .stakes-top {
+    padding: 14px 20px;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .stakes-top img {
+    width: 84px;
+  }
+  .stakes-bottom {
+    padding: 11px 0;
+  }
+  .hero {
+    height: 177px;
+  }
+  .king {
+    height: 75%;
+    left: 75%;
+    bottom: 3.6%;
+  }
+  .hero-title {
+    font-size: 8.1vw;
+    -webkit-text-stroke-width: 5px;
+    text-shadow:
+      0 4px var(--ink),
+      2px 4px var(--ink);
+  }
+  .round-meta {
+    gap: 10px;
+  }
+  .round-badge {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .round-date {
+    font-size: 13px;
+  }
+  .spark-1 {
+    top: 18%;
+  }
+  .spark-4 {
+    display: none;
+  }
+  .tabs {
+    justify-content: space-around;
+    gap: 0;
+  }
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .page-heading h1 {
+    font-size: 44px;
+  }
+  .rank-col {
+    width: 11%;
+  }
+  .player-col {
+    width: 40%;
+  }
+  .action-col {
+    width: 12.5%;
+  }
+  .points {
+    gap: 5px;
+  }
+  .ranking tbody th {
+    font-size: 15px;
+  }
+  .ranking thead th {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+  .meter {
+    height: 18px;
+  }
+  .player {
+    gap: 8px;
+  }
+  .player .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .you {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+  .feed .panel-title {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .filters select {
+    flex: 1;
+    max-width: none;
+  }
+  .activity-row {
+    padding: 16px;
+    gap: 12px;
+  }
+  .activity-row > .avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .flag-line {
+    font-size: 16px;
+  }
+  .past-round .panel-title {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .treat-notice {
+    flex-wrap: wrap;
+    align-items: start;
+    padding: 18px;
+  }
+  .treat-notice > div {
+    width: calc(100% - 45px);
+  }
+  .treat-notice .btn {
+    margin-left: 40px;
+  }
+}
+@media (max-width: 580px) {
+  :root {
+    --gutter: 16px;
+    --gap: 19px;
+    --radius: 10px;
+  }
+  .top-inner:has(.tabs) {
+    padding-top: 12px;
+  }
+  .brand {
+    font-size: 33px;
+    gap: 6px;
+    letter-spacing: -0.3px;
+  }
+  .brand img {
+    width: 34px;
+  }
+  .top-actions {
+    gap: 12px;
+  }
+  .team-select {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .team-select svg:first-child {
+    width: 21px;
+  }
+  .team-select span {
+    max-width: 82px;
+    font-size: 13px;
+  }
+  .profile-button .avatar {
+    width: 33px;
+    height: 33px;
+  }
+  .profile-button svg:last-child,
+  .top-actions .signup-link {
+    display: none;
+  }
+  .signin-link {
+    font-size: 14px;
+  }
+  .tabs {
+    height: 52px;
+    justify-content: space-between;
+  }
+  .tabs a {
+    font-size: 13px;
+    gap: 5px;
+    padding-inline: 0;
+    letter-spacing: -0.1px;
+  }
+  .tabs svg {
+    width: 16px;
+  }
+  .tabs a.current::after {
+    left: -2px;
+    right: -2px;
+  }
+  .main {
+    padding-top: 18px;
+  }
+  .hero {
+    height: 202px;
+  }
+  .hero-content {
+    padding: 14px 15px 17px;
+    justify-content: space-between;
+  }
+  .round-meta {
+    gap: 10px;
+  }
+  .round-badge {
+    font-size: 10px;
+    padding: 5px 8px;
+    letter-spacing: 0.6px;
+  }
+  .round-badge i {
+    width: 7px;
+    height: 7px;
+  }
+  .round-date {
+    font-size: 12px;
+  }
+  .hero-title {
+    font-size: clamp(42px, 11.8vw, 56px);
+    line-height: 0.86;
+    max-width: 56%;
+    margin: 1px 0 8px;
+    letter-spacing: 0;
+    -webkit-text-stroke-width: 4px;
+    text-shadow:
+      0 3px var(--ink),
+      2px 3px var(--ink);
+  }
+  .king {
+    height: min(29vw, 78%);
+    left: 73%;
+    bottom: 4.6%;
+  }
+  .hills {
+    width: 165%;
+    left: -46%;
+  }
+  .spark-1 {
+    left: 56%;
+    top: 33%;
+    width: 4%;
+  }
+  .spark-2 {
+    left: 80%;
+    top: 9%;
+    width: 3.1%;
+  }
+  .spark-3 {
+    left: 68%;
+    top: 17%;
+    width: 2.5%;
+  }
+  .spark-5 {
+    top: 48%;
+    left: 94%;
+    width: 2%;
+  }
+  .spark-6 {
+    display: none;
+  }
+  .game-actions {
+    gap: 10px;
+  }
+  .game-actions .btn {
+    padding: 8px 12px;
+    min-height: 40px;
+    font-size: 15px;
+    gap: 6px;
+    border-width: 2px;
+    box-shadow:
+      2px 3px var(--ink),
+      inset 0 -3px #261d300d;
+  }
+  .game-actions .btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .hero .game-actions .btn:last-child:not(:first-child) {
+    width: 42px;
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .hero .game-actions .btn:last-child svg {
+    width: 20px;
+    height: 20px;
+  }
+  .leaderboard .panel-title,
+  .recent .panel-title,
+  .member-panel .panel-title,
+  .info-panel .panel-title {
+    min-height: 59px;
+    padding: 11px 13px;
+  }
+  .panel-title h2 {
+    font-size: 27px;
+    gap: 6px;
+  }
+  .panel-title h2 svg {
+    width: 24px;
+    height: 24px;
+  }
+  .round-select {
+    font-size: 12px;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .round-select svg:first-child {
+    display: none;
+  }
+  .ranking thead th {
+    font-size: 10px;
+    letter-spacing: 0.35px;
+    padding: 12px 0 9px;
+  }
+  .rank-col {
+    width: 13%;
+  }
+  .player-col {
+    width: 43%;
+  }
+  .action-col {
+    width: 14%;
+  }
+  .points-col {
+    text-align: center;
+  }
+  .points {
+    gap: 3px;
+  }
+  .points strong {
+    font-size: 26px;
+    min-width: 23px;
+  }
+  .meter {
+    height: 15px;
+    border-width: 1.5px;
+    border-radius: 3px;
+  }
+  .meter div {
+    box-shadow:
+      inset 0 2px #ffffff57,
+      inset 0 -2px #35204424;
+  }
+  .meter::after {
+    background: linear-gradient(to right, transparent calc(100% - 1px), #261d30cf 0);
+    background-size: calc((100% + 1px) / var(--mobile-segments)) 100%;
+  }
+  .previous .player-col {
+    width: 49%;
+  }
+  .previous .rank-col {
+    width: 14%;
+  }
+  .previous .points {
+    padding-right: 13px;
+  }
+  .ranking tbody th {
+    font-size: 14px;
+    padding-right: 7px;
+  }
+  .ranking tbody td,
+  .ranking tbody th {
+    height: 58px;
+  }
+  .player {
+    gap: 7px;
+    letter-spacing: -0.25px;
+  }
+  .player .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+  }
+  .ranking .player:has(.you) {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    column-gap: 7px;
+    row-gap: 2px;
+  }
+  .ranking .player:has(.you) .avatar {
+    grid-row: span 2;
+  }
+  .you {
+    width: fit-content;
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .digit {
+    font-size: 22px;
+  }
+  .medal {
+    width: 25px;
+    height: 28px;
+  }
+  .quick-flag {
+    width: 32px;
+    height: 32px;
+    box-shadow: 1px 1px var(--ink);
+  }
+  .quick-flag svg {
+    width: 16px;
+  }
+  .stakes-top {
+    padding: 16px;
+  }
+  .stakes-top h2 {
+    font-size: 29px;
+  }
+  .stakes-top p {
+    font-size: 15px;
+  }
+  .summary-link {
+    padding-inline: 13px;
+  }
+  .summary {
+    padding: 14px 0;
+    gap: 11px;
+  }
+  .page-footer {
+    font-size: 12px;
+    gap: 14px;
+  }
+  .page-footer span {
+    max-width: 220px;
+  }
+  .page-heading h1 {
+    font-size: 40px;
+  }
+  .past-round .panel-title {
+    padding: 12px 16px;
+  }
+  .past-round .round-date {
+    order: 4;
+    flex-basis: 100%;
+  }
+  .result-body {
+    padding: 16px;
+  }
+  .result-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .result-actions .btn {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .hosts {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hosts h3 {
+    font-size: 17px;
+  }
+  .member-row {
+    padding: 12px 14px;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .owner {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .modal-head {
+    padding: 10px 12px 10px 18px;
+  }
+  .modal-head h2 {
+    font-size: 29px;
+    gap: 6px;
+  }
+  .modal-head h2 svg {
+    width: 23px;
+  }
+  .modal-body,
+  .info-panel .stack {
+    padding: 18px;
+  }
+  .account-body {
+    padding: 18px;
+  }
+  .stack {
+    gap: 16px;
+  }
+  .account-body h1 {
+    font-size: 37px;
+  }
+  .account-page {
+    padding: 22px 0;
+    gap: 18px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .avatar-picker {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .welcome-body {
+    margin-inline: var(--gutter);
+    padding: 30px 20px;
+  }
+  .welcome-body h1 {
+    font-size: 40px;
+  }
+  .chips span {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .activity-row {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 10px;
+    padding: 14px;
+  }
+  .activity-row > .avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .activity-row .undo {
+    grid-column: 2;
+    justify-self: start;
+    padding: 4px 0;
+  }
+  .flag-note,
+  .flag-line {
+    font-size: 15px;
+  }
+  .flag-meta {
+    font-size: 12px;
+  }
+}
+@media (max-width: 445px) {
+  .guest-actions .team-select {
+    padding: 6px;
+    gap: 3px;
+  }
+  .team-select em {
+    display: none;
+  }
+  .top-actions {
+    gap: 10px;
+  }
+  .team-select svg:first-child {
+    display: none;
+  }
+  .guest-actions .team-select svg:first-child {
+    display: block;
+  }
+  .tabs a {
+    font-size: 12px;
+  }
+  .king {
+    height: 29vw;
+    left: 73%;
+    bottom: 4%;
+  }
+}
+@media (max-width: 360px) {
+  :root {
+    --gutter: 12px;
+  }
+  .brand {
+    font-size: 29px;
+  }
+  .guest-actions .team-select svg:first-child {
+    display: none;
+  }
+  .team-select span {
+    max-width: 18vw;
+  }
+  .top-inner:has(.tabs) {
+    column-gap: 8px;
+  }
+  .brand img {
+    width: 30px;
+  }
+  .tabs svg {
+    display: none;
+  }
+  .hero-content {
+    padding-inline: 12px;
+  }
+  .hero-title {
+    font-size: 39px;
+  }
+  .hero .game-actions {
+    gap: 6px;
+  }
+  .hero .game-actions .btn:last-child:not(:first-child) {
+    width: 36px;
+  }
+  .panel-title h2 {
+    font-size: 24px;
+  }
+  .leaderboard .panel-title {
+    padding-inline: 9px;
+  }
+  .round-select {
+    font-size: 11px;
+  }
+  .ranking thead th {
+    font-size: 9px;
+  }
+  .ranking tbody th {
+    font-size: 13px;
+  }
+  .quick-flag {
+    width: 29px;
+    height: 29px;
+  }
+  .player {
+    gap: 5px;
+  }
+  .game-actions .btn {
+    padding-inline: 8px;
+  }
+  .result-actions .btn {
+    width: 100%;
+  }
+}
